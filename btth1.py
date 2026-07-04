@@ -207,7 +207,7 @@ def add_shipment(request: Request, new_ship: Shipments):
         "carrier_id": carrier['id'],
         "order_reference": new_ship.order_reference,
         "total_weight": new_ship.total_weight,
-        "dispatch_date": new_ship.dispatch_date,
+        "dispatch_date": new_ship.dispatch_date.isoformat(),
         "shift": new_ship.shift
     })
     return success_response(
