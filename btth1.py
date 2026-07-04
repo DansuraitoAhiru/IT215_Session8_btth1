@@ -196,7 +196,7 @@ def add_shipment(request: Request, new_ship: Shipments):
         )
     
     for shipment in shipments:
-        if shipment['carrier_id'] == new_ship.carrier_id and shipment['dispatch_date'] == new_ship.dispatch_date and shipment['shift'] == new_ship.shift:
+        if shipment['carrier_id'] == new_ship.carrier_id and shipment['dispatch_date'] == new_ship.dispatch_date.isoformat() and shipment['shift'] == new_ship.shift:
             raise HTTPException(
                 status_code=400,
                 detail="Đối tác đã có chuyến"
